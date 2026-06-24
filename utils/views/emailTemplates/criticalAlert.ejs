@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Critical Vulnerability Alert</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f4f6f9;
+        margin: 0;
+        padding: 0;
+    }
+
+    .container {
+        max-width: 600px;
+        margin: 20px auto;
+        background: #ffffff;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 0 15px rgba(0,0,0,0.1);
+    }
+
+    .header {
+        background: #d90429;
+        color: white;
+        padding: 20px;
+        text-align: center;
+    }
+
+    .content {
+        padding: 20px;
+    }
+
+    .badge {
+        display: inline-block;
+        background: #ff4d6d;
+        color: white;
+        padding: 5px 10px;
+        border-radius: 5px;
+        font-size: 12px;
+        margin-bottom: 10px;
+    }
+
+    .section {
+        margin-bottom: 15px;
+    }
+
+    .cve-box {
+        background: #f8f9fa;
+        padding: 10px;
+        border-left: 4px solid red;
+        margin-bottom: 10px;
+        border-radius: 5px;
+    }
+
+    .footer {
+        text-align: center;
+        padding: 15px;
+        font-size: 12px;
+        color: #777;
+        background: #f1f1f1;
+    }
+
+    .btn {
+        display: inline-block;
+        padding: 10px 15px;
+        background: #2563eb;
+        color: white;
+        text-decoration: none;
+        border-radius: 5px;
+        margin-top: 10px;
+    }
+
+    @media (max-width: 600px) {
+        .container {
+            margin: 0;
+            border-radius: 0;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h2>🚨 Critical Security Alert</h2>
+        <p>FirmStrike Vulnerability Detection System</p>
+    </div>
+
+    <div class="content">
+
+        <div class="badge">CRITICAL</div>
+
+        <div class="section">
+            <h3>Firmware:</h3>
+            <p><%= firmwareName %></p>
+        </div>
+
+        <div class="section">
+            <h3>Detected CVEs:</h3>
+
+            <% cves.forEach(function(cve){ %>
+                <div class="cve-box">
+                    <strong><%= cve.id %></strong><br>
+                    Severity: <%= cve.severity %><br>
+                    Description: <%= cve.description %>
+                </div>
+            <% }); %>
+
+        </div>
+
+        <div class="section">
+            <h3>Suggested Fix:</h3>
+            <p><%= fixes %></p>
+        </div>
+
+        <div class="section">
+            <h3>Report:</h3>
+            <a class="btn" href="<%= reportLink %>">View Full Report</a>
+        </div>
+
+    </div>
+
+    <div class="footer">
+        Generated on <%= date %> | FirmStrike Security Engine
+    </div>
+
+</div>
+
+</body>
+</html>
